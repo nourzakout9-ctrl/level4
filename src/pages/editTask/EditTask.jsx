@@ -40,7 +40,6 @@ const EditTask = () => {
     });
   };
 
-
   const deleteBTN = async () => {
     setShowData(true);
 
