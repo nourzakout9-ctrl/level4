@@ -1,0 +1,32 @@
+.show-reset-password{
+  /* display: flex; */
+  scale: 1;
+  transition: 0.5s;
+}
+.close{
+  color: black;
+  position: absolute;
+  top: 12px;
+  right:15px;
+  font-size: 20px;
+}
+.close:hover{
+  color: red;
+font-size: 30px;
+transform: rotate(180deg);
+transition: 0.3s;
+}
+.reset-email{
+  margin-top: 20px;
+  font-size: 15px;
+}
+.reset-pass{
+  margin-top: 10px;
+  font-size: 15px;
+  color:#19a8e3;
+  text-align: center;
+  cursor:pointer
+}
+.reset-pass:hover{
+  text-decoration: underline;
+}

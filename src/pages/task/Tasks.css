@@ -1,0 +1,132 @@
+.task-model{
+  display: flex;
+  flex-direction: column;
+  gap:12px;
+  width: 100%;
+  padding-top: 10px;
+}
+.task-model button{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.task-model li{
+color: black;
+list-style-type: disc;
+list-style-position: inside;
+}
+.sub-task{
+  display: flex;
+  gap:10px;
+}
+
+.task .layout{
+  display: flex;
+  /* gap:30px; */
+  align-items: stretch;
+}
+.task .btn{
+  flex-direction: column;
+  gap:15px;
+  margin: 80px;
+}
+/* filterd data */
+.task .btn button{
+  background-color: #19a8e3;
+  color: #ffffff;
+  padding: 10px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: none;
+  margin-right: 15px;
+}
+.task .btn button:hover{
+  background-color: #197399;
+  font-size: 13px;
+}
+.task .btn select{
+  background-color: #19a8e3;
+  color: #ffffff;
+    padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: none;
+    margin-right: 15px;
+}
+/* all tasks */
+.task .all-task{
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.task .all-task .one-task{
+    border:3px solid white;
+    margin: 30px 30px;
+    width: 280px;
+    height: 150px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    position: relative;
+}
+.task .all-task .one-task:hover{
+  border:3px solid rgb(190, 176, 176);
+  border-left:6px solid rgb(190, 176, 176);
+  cursor: pointer;
+}
+.task .all-task .one-task h2{
+  font-size: 22px;
+}
+.task .all-task .one-task li{
+  list-style-position: inside;
+  list-style-type: circle;
+  font-size: 15px;
+  text-align: start;
+  margin:0px 30px;
+}
+.task .all-task .one-task .time{
+  font-size: 12px;
+  /* text-align: right; */
+  /* margin-left: 15px; */
+  /* margin-right: 25px; */
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+}
+
+/* Light Theme */
+.light .task .all-task .one-task{
+  border: 3px solid #000000;
+}
+.light .task .all-task .one-task:hover{
+  border: 3px solid rgb(190, 176, 176);
+  border-left: 6px solid rgb(190, 176, 176);
+}
+.light .task .all-task .one-task h2{
+  color: #000000;
+}
+.light .task .all-task .one-task li{
+  color: #000000;
+}
+.light .task .all-task .one-task .time{
+  color: #000000;
+}
+
+/*success-message*/
+.task .success-message{
+  background-color: white;
+  color: black;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 16px;
+  position: fixed;
+  top: 120px;
+  transition: 1s;
+}
+
+.task .fa-check{
+  color: #19a8e3;
+  padding-left: 5px;
+}
