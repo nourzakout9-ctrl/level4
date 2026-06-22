@@ -7,11 +7,13 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
+
+
 const EditTask = () => {
     const [user, loading, error] = useAuthState(auth);
-            let {stringId} = useParams();
-          // console.log(typeof(stringId))
+    let {stringId} = useParams();
+
 
     if (loading) {
       return (

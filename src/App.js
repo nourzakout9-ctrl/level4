@@ -36,7 +36,7 @@ const router = createBrowserRouter([
     element: <Signup />,
   },
   {
-    path: "/edit-task/:id",
+    path: "/edit-task/:stringId",
     element: <EditTask />,
   },
   {
