@@ -8,6 +8,7 @@ import Singup from "./pages/SignUp";
 import Error404 from "./pages/Error404";
 import {useContext } from "react";
 import Data from "./context/Data";
+import EditTask from "pages/editTask/EditTask";
 
 const router = createBrowserRouter([
     {
@@ -34,6 +35,10 @@ const router = createBrowserRouter([
   {
     path: "/Tasks",
     element: <Tasks/>,
+  },
+    {
+    path: "/edit-task",
+    element: <EditTask/>,
   },
   {
     path: "*",
