@@ -2,7 +2,7 @@ import Home from "./pages/Home";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Basic from './pages/Basic';
 import Framework from "./pages/Framework";
-import Tasks from "./pages/Tasks";
+import Tasks from "./pages/task/Tasks";
 import Singin from "./pages/SignIn";
 import Singup from "./pages/SignUp";
 import Error404 from "./pages/Error404";

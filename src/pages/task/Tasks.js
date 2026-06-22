@@ -1,28 +1,59 @@
-import Footer from "../components/Footer";
+import Footer from "../../components/Footer";
 import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth, db } from "../firebase/Config";
-import Header from "../components/Header";
+import { auth, db } from "../../firebase/Config";
+import Header from "../../components/Header";
 import "./Tasks.css";
 import Model from "shared/Model";
 import { doc, setDoc } from "firebase/firestore";
-import ReactLoading from 'react-loading';
+import ReactLoading from "react-loading";
+import TaskModel from "./TaskModel";
 export default function Tasks() {
   const [array, setArray] = useState([]);
   const [title, setTitle] = useState("");
   const [showLoading, setShowLoading] = useState(false);
   const [showLMessage, setShowLMessage] = useState(false);
   const [subTask, setSubTask] = useState("");
-  const addBTN = () => {
+  const addBTN = (eo) => {
+    eo.preventDefault();
     array.push(subTask);
     console.log(array);
     setSubTask("");
   };
+  const closeModel = () => {
+    setShowModel(false);
+  };
+  const titleInput = (eo) => {
+    setTitle(eo.target.value);
+  };
+  const datailsInput = (eo) => {
+    setSubTask(eo.target.value);
+  };
+  const submitBTN = async (eo) => {
+    eo.preventDefault();
+    setShowLoading(true);
+    const idTask = new Date().getTime();
+    await setDoc(doc(db, user.uid, `${idTask}`), {
+      id: idTask,
+      titleTask: title,
+      details: array,
+    });
+    setShowLoading(false);
+    setArray([]);
+    setTitle("");
+    setShowModel(false);
+    setShowLMessage(true);
+    setTimeout(() => {
+      setShowLMessage(false);
+    }, 5000);
+
+    console.log("done");
+  };
 
   const [user, loading, error] = useAuthState(auth);
-  console.log(user)
+  console.log(user);
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading) {
@@ -34,9 +65,6 @@ export default function Tasks() {
   });
   const [showModel, setShowModel] = useState(false);
 
-  const closeModel = () => {
-    setShowModel(false);
-  };
   if (loading) {
     return (
       <div>
@@ -87,66 +115,24 @@ export default function Tasks() {
                   Add Task <i className="fa-solid fa-plus"></i>
                 </button>
                 {showModel && (
-                  <Model closeModel={closeModel}>
-                    <div className="task-model">
-                      <input required placeholder="task" type="text" 
-                      onChange={(eo) => {
-                        setTitle(eo.target.value)
-                      }
-                      } value={title}/>
-                      <div className="sub-task">
-                        <input
-                          onChange={(eo) => {
-                            setSubTask(eo.target.value);
-                          }}
-                          required
-                          placeholder="sub task"
-                          type="text"
-                          value={subTask}
-                        />
-                        <button
-                          onClick={(eo) => {
-                            eo.preventDefault();
-                            addBTN();
-                          }}
-                        >
-                          add
-                        </button>
-                      </div>
-                      {array.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                      <button
-                        onClick={async (eo) => {
-                          eo.preventDefault();
-                          setShowLoading(true);
-                          const idTask = new Date().getTime();
-                          await setDoc(doc(db, user.uid, `${idTask}`), {
-                            id: idTask,
-                            titleTask: title,
-                            details: array,
-                          });
-                          setShowLoading(false);
-                          setArray([])
-                          setTitle("")
-                          setShowModel(false);
-                          setShowLMessage(true);
-                          setTimeout(() => {
-                            setShowLMessage(false);
-                          }, 5000)
-                          
-                          console.log("done")
-                        }}
-                      >
-                        
-                    {  showLoading?   <ReactLoading type={"spokes"} color={"white"} height={20} width={20} /> : "Submit"}
-                      </button>
-                    </div>
-                  </Model>
+                  <TaskModel
+                    closeModel={closeModel}
+                    datailsInput={datailsInput}
+                    titleInput={titleInput}
+                    submitBTN={submitBTN}
+                    addBTN={addBTN}
+                    title={title}
+                    subTask={subTask}
+                    array={array}
+                    showLoading={showLoading}
+                  />
                 )}
-                <p className="success-message"
-                style={{right: showLMessage? "10vw" : "100vw"}}>Task added successfully <i className="fa-solid fa-check"></i></p>
-
+                <p
+                  className="success-message"
+                  style={{ right: showLMessage ? "10vw" : "100vw" }}
+                >
+                  Task added successfully <i className="fa-solid fa-check"></i>
+                </p>
               </section>
 
               <section className="tasks-wrapper">
