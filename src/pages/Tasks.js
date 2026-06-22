@@ -3,20 +3,23 @@ import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "../firebase/Config";
+import { auth, db } from "../firebase/Config";
 import Header from "../components/Header";
 import "./Tasks.css";
 import Model from "shared/Model";
+import { doc, setDoc } from "firebase/firestore";
 export default function Tasks() {
   const [array, setArray] = useState([]);
+  const [title, setTitle] = useState("");
   const [subTask, setSubTask] = useState("");
   const addBTN = () => {
     array.push(subTask);
-    console.log(array)
-    setSubTask("")
-  }
-  
+    console.log(array);
+    setSubTask("");
+  };
+
   const [user, loading, error] = useAuthState(auth);
+  console.log(user);
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading) {
@@ -82,18 +85,30 @@ export default function Tasks() {
                 </button>
                 {showModel && (
                   <Model closeModel={closeModel}>
-                  <div className="task-model">
-                      <input required placeholder="task" type="text" />
+                    <div className="task-model">
+                      <input
+                        required
+                        placeholder="task"
+                        type="text"
+                        onChange={(eo) => {
+                          setTitle(eo.target.value);
+                        }}
+                        value={title}
+                      />
                       <div className="sub-task">
-                        <input onChange={(eo) => {
-                          setSubTask(eo.target.value)
-                        }
-                        }
-                        required placeholder="sub task" type="text" value={subTask}/>
+                        <input
+                          onChange={(eo) => {
+                            setSubTask(eo.target.value);
+                          }}
+                          required
+                          placeholder="sub task"
+                          type="text"
+                          value={subTask}
+                        />
                         <button
                           onClick={(eo) => {
                             eo.preventDefault();
-                            addBTN()
+                            addBTN();
                           }}
                         >
                           add
@@ -101,16 +116,24 @@ export default function Tasks() {
                       </div>
                       {array.map((item) => (
                         <li key={item}>{item}</li>
-                      )
-                      )}
+                      ))}
                       <button
-                        onClick={(eo) => {
+                        onClick={async (eo) => {
                           eo.preventDefault();
+                          const idTask = new Date().getTime();
+                          await setDoc(doc(db, user.uid, `${idTask}`), {
+                            id: idTask,
+                            titleTask: title,
+                            details: array,
+                          });
+                          setArray([]);
+                          setTitle("");
+                          console.log("done");
                         }}
                       >
                         Submit
                       </button>
-                  </div>
+                    </div>
                   </Model>
                 )}
               </section>
