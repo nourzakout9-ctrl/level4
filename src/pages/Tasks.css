@@ -93,3 +93,8 @@ padding-top: 10px;
   list-style-position: inside;
   margin-bottom: 1px;
 }
+.task-model button{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
