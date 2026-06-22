@@ -15,7 +15,7 @@ export default function SignIn() {
   const [errorr, setErrorr] = useState(false);
   const [MessageErrorr, setMessageErrorr] = useState("");
   const [resetEmail, setResetEmail] = useState(false);
-  const [showForm, setShowForm] = useState("");
+  const [showModel, setShowModel] = useState(false);
   const [rsestPassword, setRsestPassword] = useState("");
 
   const signInBTN = (eo) => {
@@ -107,42 +107,46 @@ export default function SignIn() {
           <p
             className="reset-pass"
             onClick={() => {
-              setShowForm("show-reset-password");
+              setShowModel(true);
             }}
           >
             reset password
           </p>
         </form>
-        <form className={`reset-password ${showForm}`}>
-          <div
-            className="close"
-            onClick={() => {
-              setShowForm("");
-            }}
-          >
-            X
-          </div>
-          <input
-            onChange={(eo) => {
-              setRsestPassword(eo.target.value);
-            }}
-            required
-            placeholder="email:"
-            type="email"
-          />
-          <button
-            onClick={(eo) => {
-              resetPassBTN(eo);
-            }}
-          >
-            Reset Password
-          </button>
-          {resetEmail && (
-            <p className="reset-email">
-              Please check your email to reset your password
-            </p>
-          )}
-        </form>
+{showModel &&   
+<div className="parent-model">
+  <form className={`model`}>
+            <div
+              className="close"
+              onClick={() => {
+              setShowModel(false);
+              }}
+            >
+              X
+            </div>
+            <input
+              onChange={(eo) => {
+                setRsestPassword(eo.target.value);
+              }}
+              required
+              placeholder="email:"
+              type="email"
+            />
+            <button
+              onClick={(eo) => {
+                resetPassBTN(eo);
+              }}
+            >
+              Reset Password
+            </button>
+            {resetEmail && (
+              <p className="reset-email">
+                Please check your email to reset your password
+              </p>
+            )}
+          </form>
+</div>
+        }
       </main>
       <Footer />
     </div>
