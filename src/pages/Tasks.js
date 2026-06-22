@@ -1,11 +1,12 @@
 import Footer from "../components/Footer";
 import { Helmet } from "react-helmet-async";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config";
 import Header from "../components/Header";
 import  './Tasks.css';
+import Model from "shared/Model";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
@@ -17,6 +18,11 @@ export default function Tasks() {
       navigate("/");
     }
   });
+    const [showModel, setShowModel] = useState(false);
+  
+  const closeModel = () => {
+  setShowModel(false);
+}
   if (loading) {
     return (
       <div>
@@ -58,7 +64,12 @@ export default function Tasks() {
     </select>
       <button>Newest first</button>
       <button>Oldest first</button>
-      <button className="add-task">Add Task <i className="fa-solid fa-plus"></i></button>
+      <button className="add-task"
+      onClick={() => {
+        setShowModel(true)
+      }
+      }>Add Task <i className="fa-solid fa-plus"></i></button>
+      {showModel && <Model closeModel={closeModel}/>}
   </section>
   
   <section className="tasks-wrapper">
