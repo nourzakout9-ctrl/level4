@@ -19,9 +19,19 @@ const EditTask = () => {
                 titleTask: eo.target.value,
               });
     }
-    const completedCheckbox = (eo) => {
-      
+    const completedCheckbox = async (eo) => {
+      if (eo.target.checked) {
+await updateDoc(doc(db, user.uid, stringId), {
+completed: true
+});
+}else{
+await updateDoc(doc(db, user.uid, stringId),{
+completed: false
+});
+
     }
+    }
+
     const trashIcon = (eo) => {
       
     }
@@ -67,7 +77,7 @@ if(user){
        {/* title  */}
        <TitleSection user={user} id={stringId} titleInput={titleInput}/>
        {/* sub task */}
-       <SubTaskSection user={user} id={stringId}/>
+       <SubTaskSection user={user} id={stringId} completedCheckbox={completedCheckbox}/>
        {/* buttons */}
     <ButtonsSection user={user} id={stringId}/>
       </div>
@@ -76,5 +86,4 @@ if(user){
   );
 }
 }
-
 export default EditTask;
