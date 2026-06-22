@@ -202,6 +202,7 @@
   padding: 16px;
   background-color: rgb(65, 71, 84);
   border-radius: 6px;
+  animation: subtask 0.9s;
 }
 .light .edit-task .add-new-task {
   background-color: #ffffff;
@@ -249,4 +250,10 @@
 }
 .light .edit-task .add-new-task .cancel:hover {
   background-color: #f1f5f9;
+}
+/* add subtask section*/
+@keyframes subtask {
+0% {scale: 0;}
+50% { scale: 1.3;}
+100% { scale: 1;}
 }
