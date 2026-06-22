@@ -8,12 +8,31 @@ import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
 import { useParams } from "react-router";
-
+import { doc, updateDoc } from "firebase/firestore";
+import { db } from "../../firebase/Config.js";
 
 const EditTask = () => {
     const [user, loading, error] = useAuthState(auth);
     let {stringId} = useParams();
-
+    const titleInput = async (eo) => {
+      await updateDoc(doc(db, user.uid, stringId), {
+                titleTask: eo.target.value,
+              });
+    }
+    const completedCheckbox = (eo) => {
+      
+    }
+    const trashIcon = (eo) => {
+      
+    }
+    const addMoreBTN = (eo) => {
+      
+    }
+    
+    const deleteBTN = (eo) => {
+      
+    }
+    
 
     if (loading) {
       return (
@@ -46,7 +65,7 @@ if(user){
       <Header />
       <div className="edit-task">
        {/* title  */}
-       <TitleSection user={user} id={stringId}/>
+       <TitleSection user={user} id={stringId} titleInput={titleInput}/>
        {/* sub task */}
        <SubTaskSection user={user} id={stringId}/>
        {/* buttons */}
