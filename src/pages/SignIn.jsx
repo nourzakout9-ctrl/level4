@@ -117,9 +117,31 @@ const closeModel = () => {
             reset password
           </p>
         </form>
-{showModel &&   
-   <Model closeModel={closeModel}/>
-        }
+{showModel &&   (
+   <Model closeModel={closeModel}>
+   <h1>hello</h1>
+   <input
+              onChange={(eo) => {
+                setRsestPassword(eo.target.value);
+              }}
+              required
+              placeholder="email:"
+              type="email"
+            />
+            <button
+              onClick={(eo) => {
+                resetPassBTN(eo);
+              }}
+            >
+              Reset Password
+            </button>
+            {resetEmail && (
+              <p className="reset-email">
+                Please check your email to reset your password
+              </p>
+            )} 
+    </Model>
+      )  }
       </main>
       <Footer />
     </div>
