@@ -39,13 +39,13 @@ const EditTask = () => {
       details: arrayRemove(item),
     });
   };
-  const addMoreBTN = (eo) => {};
+
 
   const deleteBTN = async () => {
     setShowData(true);
 
     await deleteDoc(doc(db, user.uid, stringId));
-    navigate("/Tasks");
+    navigate("/Tasks", {replace: true });
   };
 
   if (loading) {
