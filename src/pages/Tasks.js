@@ -13,6 +13,7 @@ export default function Tasks() {
   const [array, setArray] = useState([]);
   const [title, setTitle] = useState("");
   const [showLoading, setShowLoading] = useState(false);
+  const [showLMessage, setShowLMessage] = useState(false);
   const [subTask, setSubTask] = useState("");
   const addBTN = () => {
     array.push(subTask);
@@ -129,6 +130,11 @@ export default function Tasks() {
                           setArray([])
                           setTitle("")
                           setShowModel(false);
+                          setShowLMessage(true);
+                          setTimeout(() => {
+                            setShowLMessage(false);
+                          }, 5000)
+                          
                           console.log("done")
                         }}
                       >
@@ -138,6 +144,9 @@ export default function Tasks() {
                     </div>
                   </Model>
                 )}
+                <p className="success-message"
+                style={{right: showLMessage? "10vw" : "100vw"}}>Task added successfully <i className="fa-solid fa-check"></i></p>
+
               </section>
 
               <section className="tasks-wrapper">

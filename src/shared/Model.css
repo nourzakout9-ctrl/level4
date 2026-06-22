@@ -22,7 +22,7 @@
   /* display: none; */
   scale: 1;
   animation: mymove 0.5s;
-  overflow-y: scroll;
+  overflow-y: auto;
   padding-top: 50px;
   scroll-padding-top: 50px;
   padding-bottom: 20px;
