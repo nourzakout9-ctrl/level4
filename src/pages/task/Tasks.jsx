@@ -104,21 +104,18 @@ export default function Tasks() {
           <main className="task">
             <section className="layout">
               {/* filted data */}
-              <section className="btn flex">
-                <select id="options">
-                  <option value="">All Tasks</option>
-                  <option value="">Completed</option>
-                  <option value="">Not Completed</option>
-                </select>
-                <button>Newest first</button>
-                <button>Oldest fist</button>
+          
+              {/* all tasks */}
+              <AllTaskSection user={user}/>
+              {/* Add task button */}
+              <section className="add-btn-section">
                 <button
-                  className="mt"
+                  className="add-new-task-btn"
                   onClick={() => {
                     setShowModel(true);
                   }}
                 >
-                  Add task <i className="fas fa-plus"></i>
+                  Add new task <i className="fas fa-plus"></i>
                 </button>
                 {showModel && (
                   <TaskModel
@@ -141,8 +138,6 @@ export default function Tasks() {
                   <i className="fa-solid fa-check"></i>
                 </p>
               </section>
-              {/* all tasks */}
-              <AllTaskSection user={user}/>
             </section>
           </main>
           <Footer />
