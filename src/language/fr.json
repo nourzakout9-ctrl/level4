@@ -1,0 +1,67 @@
+{
+  "title": "Feuille de route Web Dev",
+  "heroTitle": "Commence ton parcours en développement web",
+  "heroDesc": "Apprends étape par étape et crée de vrais projets",
+  "startLearning": "Commencer l'apprentissage",
+  "signIn": "Se connecter",
+  "signUp": "S'inscrire",
+  "resetPassword": "Réinitialiser le mot de passe",
+  "createAccount": "Créer un nouveau compte",
+  "enterName": "Entrez votre nom",
+  "enterEmail": "Entrez l'email",
+  "enterPassword": "Entrez le mot de passe",
+  "reactLevel1": "Cours React - Niveau 1 (session 1)",
+  "framework": "Page Framework",
+  "welcome": "Bienvenue {{name}}",
+  "email": "Email",
+  "lastSignIn": "Dernière connexion",
+  "accountCreated": "Compte créé",
+  "addTask": "Ajouter une tâche",
+  "completed": "Terminé",
+  "notCompleted": "Non terminé",
+  "all": "Toutes les tâches",
+  "oldest": "Plus ancien",
+  "newest": "Plus récent",
+  "created": "Créé : il y a {{time}}",
+  "deleteTask": "Supprimer la tâche",
+  "deleteAccount": "Supprimer le compte",
+  "signOut": "Se déconnecter",
+  "language": "Langue",
+  "error": "Erreur",
+  "enterSignIn": "Veuillez vous connecter",
+  "verifyEmail": "Nous avons envoyé un email pour vérifier votre compte",
+  "sendAgain": "Renvoyer",
+  "task": "Tâches",
+  "profile": "Profil",
+  "frameworkTitle": "Page Framework",
+  "signupTitle": "Inscription",
+  "loading": "Chargement...",
+   "wrongEmail": "Email incorrect",
+    "wrongPassword": "Mot de passe incorrect",
+    "tooManyRequests": "Réessayez plus tard",
+    "general": "Une erreur s'est produite",
+      "resetEmailSent": "Veuillez vérifier votre email pour réinitialiser le mot de passe",
+        "completedAll": "Félicitations ! Vous avez terminé toutes vos tâches",
+          "tasksTitle": "Page des tâches",
+            "success": "Tâche ajoutée avec succès",
+            "taskTitlePlaceholder": "Tâche :",
+  "subTaskPlaceholder": "Sous-tâche :",
+  "add": "Ajouter",
+  "submit": "Envoyer",
+    "editTaskTitle": "Modifier la tâche",
+      "waitingDelete": "Suppression de la tâche...",
+      
+
+
+  "cancel": "Annuler",
+  "addMore": "Ajouter plus",
+    "edit": "Modifier"
+
+  
+
+
+
+
+
+
+}

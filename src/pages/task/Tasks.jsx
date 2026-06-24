@@ -10,8 +10,12 @@ import { useState } from "react";
 import { doc, setDoc } from "firebase/firestore";
 import TaskModel from "./TaskModel.jsx";
 import AllTaskSection from "./AllTaskSection.jsx";
+import { useTranslation } from "react-i18next";
+
 export default function Tasks() {
-    const [user, loading, error] = useAuthState(auth);
+  const { t } = useTranslation();
+
+  const [user, loading, error] = useAuthState(auth);
   const [array, setArray] = useState([]);
   const [subTask, setSubTask] = useState("");
   const [title, setTitle] = useState("");
@@ -19,8 +23,8 @@ export default function Tasks() {
   const [showMessage, setShowMessage] = useState(false);
   const addBTN = (eo) => {
     eo.preventDefault();
-    if (!array.includes(subTask)){
-    array.push(subTask);
+    if (!array.includes(subTask)) {
+      array.push(subTask);
     }
     console.log(array);
     setSubTask("");
@@ -41,7 +45,7 @@ export default function Tasks() {
       id: idTask,
       titleTask: title,
       details: array,
-      completed: false
+      completed: false,
     });
     console.log("done");
     setArray([]);
@@ -76,7 +80,7 @@ export default function Tasks() {
       <div>
         <Header />
         <main>
-          <p>loading...</p>
+          <p>{t("loading")}</p>
         </main>
         <Footer />
       </div>
@@ -87,7 +91,9 @@ export default function Tasks() {
       <div>
         <Header />
         <main>
-          <p>Error: {error.message}</p>
+          <p>
+            {t("error")}: {error.message}
+          </p>
         </main>
         <Footer />
       </div>
@@ -98,15 +104,15 @@ export default function Tasks() {
       return (
         <div>
           <Helmet>
-            <title>Tasks Pges</title>
+            <title>{t("tasksTitle")}</title>
           </Helmet>
           <Header />
           <main className="task">
             <section className="layout">
               {/* filted data */}
-          
+
               {/* all tasks */}
-              <AllTaskSection user={user}/>
+              <AllTaskSection user={user} />
               {/* Add task button */}
               <section className="add-btn-section">
                 <button
@@ -115,7 +121,7 @@ export default function Tasks() {
                     setShowModel(true);
                   }}
                 >
-                  Add new task <i className="fas fa-plus"></i>
+                  {t("addTask")} <i className="fas fa-plus"></i>
                 </button>
                 {showModel && (
                   <TaskModel
@@ -134,7 +140,7 @@ export default function Tasks() {
                   className="success-message"
                   style={{ right: showMessage ? "10vw" : "100vw" }}
                 >
-                  Task added successfully
+                  {t("success")}
                   <i className="fa-solid fa-check"></i>
                 </p>
               </section>

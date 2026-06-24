@@ -7,31 +7,30 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import TitleSection from "./TitleSection";
 import SubTaskSection from "./SubTaskSection";
 import ButtonsSection from "./ButtonsSection";
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { db } from "../../firebase/Config.js";
 import { arrayRemove, deleteDoc, doc, updateDoc } from "firebase/firestore";
-import { useNavigate } from "react-router";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+
 const EditTask = () => {
+  const { t } = useTranslation();
+
   let navigate = useNavigate();
   const [user, loading, error] = useAuthState(auth);
   let { stringId } = useParams();
   const [showData, setShowData] = useState(false);
+
   const titleInput = async (eo) => {
     await updateDoc(doc(db, user.uid, stringId), {
       titleTask: eo.target.value,
     });
   };
+
   const completedCheckbox = async (eo) => {
-    if (eo.target.checked) {
-      await updateDoc(doc(db, user.uid, stringId), {
-        completed: true,
-      });
-    } else {
-      await updateDoc(doc(db, user.uid, stringId), {
-        completed: false,
-      });
-    }
+    await updateDoc(doc(db, user.uid, stringId), {
+      completed: eo.target.checked,
+    });
   };
 
   const trashIcon = async (item) => {
@@ -44,7 +43,7 @@ const EditTask = () => {
     setShowData(true);
 
     await deleteDoc(doc(db, user.uid, stringId));
-    navigate("/Tasks", {replace: true });
+    navigate("/Tasks", { replace: true });
   };
 
   if (loading) {
@@ -52,38 +51,45 @@ const EditTask = () => {
       <div>
         <Header />
         <main>
-          <p>loading...</p>
+          <p>{t("loading")}</p>
         </main>
         <Footer />
       </div>
     );
   }
+
   if (error) {
     return (
       <div>
         <Header />
         <main>
-          <p>Error: {error.message}</p>
+          <p>
+            {t("error")}: {error.message}
+          </p>
         </main>
         <Footer />
       </div>
     );
   }
+
   if (user) {
     return (
       <div>
         <Helmet>
-          <title>Edit Task Pges</title>
+          <title>{t("editTaskTitle")}</title>
         </Helmet>
+
         <Header />
+
         {showData ? (
           <main>
-            <p>waiting delete...</p>
+            <p>{t("waitingDelete")}</p>
           </main>
         ) : (
           <div className="edit-task">
-            {/* title  */}
+            {/* title */}
             <TitleSection user={user} id={stringId} titleInput={titleInput} />
+
             {/* sub task */}
             <SubTaskSection
               user={user}
@@ -91,13 +97,16 @@ const EditTask = () => {
               completedCheckbox={completedCheckbox}
               trashIcon={trashIcon}
             />
+
             {/* buttons */}
             <ButtonsSection user={user} id={stringId} deleteBTN={deleteBTN} />
           </div>
         )}
+
         <Footer />
       </div>
     );
   }
 };
+
 export default EditTask;

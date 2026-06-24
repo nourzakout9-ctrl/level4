@@ -9,8 +9,11 @@ import { useNavigate } from "react-router";
 import "./SignIn.css";
 import { sendPasswordResetEmail } from "firebase/auth";
 import Model from "shared/Model";
+import { useTranslation } from "react-i18next";
+
 export default function SingIn() {
   let navigate = useNavigate();
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorr, setErrorr] = useState(false);
@@ -33,16 +36,16 @@ export default function SingIn() {
         setErrorr(true);
         switch (errorCode) {
           case "auth/invalid-email":
-            setMassegeError("Wrong Email");
+            setMassegeError(t("wrongEmail"));
             break;
           case "auth/invalid-credential":
-            setMassegeError("Wrong Paasword");
+            setMassegeError(t("wrongPassword"));
             break;
           case "auth/too-many-requests":
-            setMassegeError("try later..........");
+            setMassegeError(t("tooManyRequests"));
             break;
           default:
-            setMassegeError("Wrong");
+            setMassegeError(t("general"));
         }
         console.log("errorCode");
       });
@@ -62,13 +65,13 @@ export default function SingIn() {
       });
   };
   const closeModel = () => {
-    setShowModel(false)
-  }
-  
+    setShowModel(false);
+  };
+
   return (
     <div>
       <Helmet>
-        <title>SignIn</title>
+        <title>{t("signinTitle")}</title>
       </Helmet>
       <Header />
       <main>
@@ -78,7 +81,7 @@ export default function SingIn() {
               setEmail(eo.target.value);
             }}
             required
-            placeholder="enter emial"
+            placeholder={t("enterEmail")}
             type="email"
           />
           <input
@@ -86,7 +89,7 @@ export default function SingIn() {
               setPassword(eo.target.value);
             }}
             required
-            placeholder="enter password"
+            placeholder={t("enterPassword")}
             type="password"
           />
           <button
@@ -94,24 +97,24 @@ export default function SingIn() {
               signInBTN(eo);
             }}
           >
-            Sign in
+            {t("signIn")}
           </button>
           <p className="account">
-            <Link to="/Signup">Sign up</Link>
+            <Link to="/Signup">{t("signUp")}</Link>
           </p>
           {errorr && <p>{massegeError}</p>}
           <p
             className="reset-pass"
             onClick={() => {
-              setShowModel(true)
+              setShowModel(true);
             }}
           >
-            reset password
+            {t("resetPassword")}
           </p>
         </form>
         {showModel && (
-        <Model closeModel={closeModel}>
-           <input
+          <Model closeModel={closeModel}>
+            <input
               onChange={(eo) => {
                 setResetPassword(eo.target.value);
               }}
@@ -124,13 +127,9 @@ export default function SingIn() {
                 resetPassBTN(eo);
               }}
             >
-              Reset password
+              {t("resetPassword")}
             </button>
-            {resetEmail && (
-              <p className="reset-email">
-                Please check your email to reset password
-              </p>
-            )} 
+            {resetEmail && <p className="reset-email">{t("resetEmailSent")}</p>}
           </Model>
         )}
       </main>

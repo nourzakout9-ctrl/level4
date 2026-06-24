@@ -6,8 +6,10 @@ import { useNavigate } from "react-router";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config.js";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function Frameworks() {
+  const { t } = useTranslation();
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
 
@@ -26,7 +28,7 @@ export default function Frameworks() {
       <div>
         <Header />
         <main>
-          <p>loading...</p>
+          <p>{t("loading")}</p>{" "}
         </main>
         <Footer />
       </div>
@@ -37,7 +39,9 @@ export default function Frameworks() {
       <div>
         <Header />
         <main>
-          <p>Error: {error.message}</p>
+          <p>
+            {t("error")}: {error.message}
+          </p>{" "}
         </main>
         <Footer />
       </div>
@@ -48,10 +52,10 @@ export default function Frameworks() {
       return (
         <div>
           <Helmet>
-            <title>Frameworks Pges</title>
+            <title>{t("frameworkTitle")}</title>{" "}
           </Helmet>
           <Header />
-          <Content data="Framework" />
+          <Content data={t("frameworkTitle")} />
           <Footer />
         </div>
       );

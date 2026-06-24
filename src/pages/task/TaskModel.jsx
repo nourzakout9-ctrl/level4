@@ -1,5 +1,6 @@
 import ReactLoading from "react-loading";
 import Model from "shared/Model";
+import { useTranslation } from "react-i18next";
 
 export default function TaskModel({
   closeModel,
@@ -10,45 +11,41 @@ export default function TaskModel({
   title,
   subTask,
   array,
-  showLoading
+  showLoading,
 }) {
+  const { t } = useTranslation();
+
   return (
     <Model closeModel={closeModel}>
       <div className="task-model">
+        {/* Task title input */}
         <input
-          onChange={(eo) => {
-            titleInput(eo);
-          }}
+          onChange={titleInput}
           required
-          placeholder="task :"
+          placeholder={t("taskTitlePlaceholder")}
           type="text"
           value={title}
         />
+
+        {/* Sub task */}
         <div className="sub-task">
           <input
-            onChange={(eo) => {
-              detailsInput(eo);
-            }}
-            placeholder="sub task :"
+            onChange={detailsInput}
+            placeholder={t("subTaskPlaceholder")}
             type="text"
             value={subTask}
           />
-          <button
-            onClick={(eo) => {
-              addBTN(eo);
-            }}
-          >
-            add
-          </button>
+
+          <button onClick={addBTN}>{t("add")}</button>
         </div>
+
+        {/* list of subtasks */}
         {array.map((item) => (
           <li key={item}>{item}</li>
         ))}
-        <button
-          onClick={async (eo) => {
-            submitBTN(eo);
-          }}
-        >
+
+        {/* submit button */}
+        <button onClick={submitBTN}>
           {showLoading ? (
             <ReactLoading
               type={"spin"}
@@ -57,7 +54,7 @@ export default function TaskModel({
               width={20}
             />
           ) : (
-            "Submit"
+            t("submit")
           )}
         </button>
       </div>

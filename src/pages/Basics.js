@@ -7,7 +7,11 @@ import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/Config.js";
 import Moment from "react-moment";
 import { deleteUser } from "firebase/auth";
+import { useTranslation } from "react-i18next";
+
 export default function Basics() {
+    const { t, i18n } = useTranslation();
+
   const [user, loading, error] = useAuthState(auth);
   let navigate = useNavigate();
   useEffect(() => {
@@ -64,7 +68,7 @@ export default function Basics() {
         <main>
           <div className="basic-page">
             <p>
-              welcome {user.displayName} <span>🧡</span>
+              welcome {user.displayName} 
             </p>
             <p>Email: {user.email}</p>
             <p>
@@ -80,7 +84,7 @@ export default function Basics() {
             deleteBTN()
             }
             }
-            >Delete account</button>
+            >{t("deleteAccount")}</button>
           </div>
         </main>
         <Footer />

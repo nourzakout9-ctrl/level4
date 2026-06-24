@@ -1,9 +1,13 @@
 import "./Footer.css"
+import { useTranslation } from 'react-i18next';
+
+
 export default function Footer() {
+  const { t, i18n } = useTranslation();
   return (
     <div>
           <footer>
-        React Course - Level 1 (session 1)
+        {t("reactLevel1")}
         <span>🧡</span>
       </footer>
     </div>

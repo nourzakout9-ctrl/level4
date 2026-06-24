@@ -1,0 +1,65 @@
+{
+  "title": "خطة تعلم تطوير الويب",
+  "heroTitle": "ابدأ رحلتك في تطوير الويب",
+  "heroDesc": "تعلم خطوة بخطوة وابنِ مشاريع حقيقية",
+  "startLearning": "ابدأ التعلم",
+  "signIn": "تسجيل الدخول",
+  "signUp": "إنشاء حساب",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "createAccount": "إنشاء حساب جديد",
+  "enterName": "أدخل اسمك",
+  "enterEmail": "أدخل البريد الإلكتروني",
+  "enterPassword": "أدخل كلمة المرور",
+  "reactLevel1": "دورة React - المستوى الأول (الحصة 1)",
+  "framework": "صفحة الإطار",
+  "welcome": "مرحباً {{name}} ",
+  "email": "البريد الإلكتروني",
+  "lastSignIn": "آخر تسجيل دخول",
+  "accountCreated": "تم إنشاء الحساب",
+  "addTask": "إضافة مهمة",
+  "completed": "مكتملة",
+  "notCompleted": "غير مكتملة",
+  "all": "كل المهام",
+  "oldest": "الأقدم أولاً",
+  "newest": "الأحدث أولاً",
+  "created": "تم الإنشاء: منذ {{time}}",
+  "deleteTask": "حذف المهمة",
+  "deleteAccount": "حذف الحساب",
+  "signOut": "تسجيل الخروج",
+  "language": "اللغة",
+  "loading": "جاري التحميل...",
+  "enterSignIn": "الرجاء تسجيل الدخول",
+  "verifyEmail": "لقد أرسلنا لك بريدًا إلكترونيًا لتأكيد حسابك",
+  "sendAgain": "إرسال مرة أخرى",
+  "task": "المهام",
+  "profile": "حسابك",
+  "frameworkTitle": "صفحة الإطارات",
+  "signupTitle": "إنشاء حساب",
+  "error": "خطأ",
+   "wrongEmail": "البريد الإلكتروني خطأ",
+    "wrongPassword": "كلمة المرور خطأ",
+    "tooManyRequests": "حاول لاحقاً",
+    "general": "حدث خطأ",
+      "resetEmailSent": "يرجى التحقق من بريدك لإعادة تعيين كلمة المرور",
+  "completedAll": "تهانينا! لقد أنهيت جميع المهام",
+    "tasksTitle": "صفحة المهام",
+      "success": "تم إضافة المهمة بنجاح",
+       "taskTitlePlaceholder": "المهمة:",
+  
+  
+  "submit": "إرسال",
+    "editTaskTitle": "تعديل المهمة",
+      "waitingDelete": "جاري حذف المهمة...",
+    
+  
+  "add": "إضافة",
+  "cancel": "إلغاء",
+  "addMore": "إضافة المزيد",
+  "subTaskPlaceholder": "مهمة فرعية",
+    "edit": "تعديل"
+
+
+
+
+
+}
