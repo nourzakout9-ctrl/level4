@@ -7,6 +7,7 @@ import Data from "../context/Data.jsx";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import {auth} from "../firebase/Config.js"
 import { signOut } from "firebase/auth";
+
 export default function Header() {
   const [user, loading, error] = useAuthState(auth);
   const {theme, changeTheme} = useContext(Data);
@@ -39,7 +40,19 @@ export default function Header() {
             <NavLink className="main-link" to="/Tasks">
               Tasks
             </NavLink>
+            
           </li>}
+
+           <li className="main-list lang">
+            <p>Language</p>
+            <ul className="drop-menu">
+              <li>English{true && <i className="fa-solid fa-check"></i>}</li>
+              <li dir="rtl">العربية {false && <i className="fa-solid fa-check"></i>}</li>
+              <li>Frensh {false && <i className="fa-solid fa-check"></i>}</li>
+            </ul>
+           </li>
+
+
         {!user &&  <li className="main-list">
             <NavLink className="main-link" to="/Signin">
               Sign in

@@ -52,9 +52,9 @@ export default function SubTaskSection({
         </div>
 
         <ul>
-          {value.data().details.map((item) => {
+          {value.data().details.map((item, index) => {
             return (
-              <li className="card-task flex">
+              <li key={index} className="card-task flex">
                 <p> {item} </p>
                 <i
                   onClick={() => {
@@ -84,9 +84,12 @@ export default function SubTaskSection({
               className="add"
               onClick={async (eo) => {
                 eo.preventDefault();
+                if (subTask.trim() === "") return;
                 await updateDoc(doc(db, user.uid, id), {
                   details: arrayUnion(subTask),
                 });
+                setSubTask("");
+                setShowAddTask(false);
               }}
             >
               Add
@@ -102,7 +105,7 @@ export default function SubTaskSection({
             </button>
           </form>
         )}
-        <div>
+        <div className="add-more">
           <button
             className="add-more-btn mt"
             onClick={() => {
