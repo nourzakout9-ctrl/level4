@@ -3,9 +3,13 @@ import { useCollection } from "react-firebase-hooks/firestore";
 import { collection, limit, orderBy, query } from "firebase/firestore";
 import { db } from "../../firebase/Config.js";
 import Moment from "react-moment";
+import { useState } from "react";
 export default function AllTaskSection({ user }) {
+  const [data, setData] = useState(
+    query(collection(db, user.uid), orderBy("id"))
+  );
   const [value, loading, error] = useCollection(
-    query(collection(db, user.uid), orderBy("id", "desc")),
+    data
   );
   if (loading) {
     return (
@@ -34,8 +38,14 @@ export default function AllTaskSection({ user }) {
             <option value="">Completed</option>
             <option value="">Not Completed</option>
           </select>
-          <button>Newest first</button>
-          <button>Oldest fist</button>
+          <button onClick={() => {
+          setData(query(collection(db, user.uid), orderBy("id","desc")))
+          }
+          }>Newest first</button>
+          <button  onClick={() => {
+            setData(query(collection(db, user.uid), orderBy("id","asc")))
+          }
+          }>Oldest fist</button>
         </section>
         <section className="all-task">
           {value.docs.length === 0 && (
