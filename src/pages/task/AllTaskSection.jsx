@@ -5,8 +5,11 @@ import { db } from "../../firebase/Config.js";
 import Moment from "react-moment";
 import { useState } from "react";
 export default function AllTaskSection({ user }) {
+  const allTask = query(collection(db, user.uid), orderBy("id"));
+  const completedTask = query(collection(db, user.uid), where("completed", "==", true));
+  const notcompletedTask = query(collection(db, user.uid), where("completed", "==", false));
   const [data, setData] = useState(
-    query(collection(db, user.uid), orderBy("id"))
+    allTask
   );
   const [value, loading, error] = useCollection(
     data
@@ -38,14 +41,15 @@ export default function AllTaskSection({ user }) {
           <select value={selectValue} onChange={(eo) => {
             console.log(eo.target.value)
             if (eo.target.value === "a"){
+              setFullOpacity(false);
               setSelectValue("a");
-              setData(query(collection(db, user.uid), orderBy("id")))
+              setData(allTask)
             } else if (eo.target.value === "b"){
               setSelectValue("b");
-              setData(query(collection(db, user.uid), where("completed", "==", true)))
+              setData(completedTask);
             }else if (eo.target.value === "c"){
               setSelectValue("c");
-              setData(query(collection(db, user.uid), where("completed", "==", false)))
+              setData(notcompletedTask);
             }
           }
           }
