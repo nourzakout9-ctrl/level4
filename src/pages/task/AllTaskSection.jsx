@@ -11,6 +11,7 @@ export default function AllTaskSection({ user }) {
   const [value, loading, error] = useCollection(
     data
   );
+  const [fullOpacity, setFullOpacity] = useState(false);
   if (loading) {
     return (
       <div>
@@ -38,11 +39,15 @@ export default function AllTaskSection({ user }) {
             <option value="">Completed</option>
             <option value="">Not Completed</option>
           </select>
-          <button onClick={() => {
+          <button style={{opacity:fullOpacity? 1 : 0.5}}
+           onClick={() => {
+              setFullOpacity(true);
           setData(query(collection(db, user.uid), orderBy("id","desc")))
           }
           }>Newest first</button>
-          <button  onClick={() => {
+          <button  style={{opacity:fullOpacity? 0.5 : 1}}
+          onClick={() => {
+            setFullOpacity(false);
             setData(query(collection(db, user.uid), orderBy("id","asc")))
           }
           }>Oldest fist</button>
